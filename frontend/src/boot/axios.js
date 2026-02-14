@@ -1,12 +1,8 @@
 import { defineBoot } from '#q-app/wrappers'
 import axios from 'axios'
 
-// 🧠 ถ้าเป็น dev (quasar dev) ให้ยิงตรงไป backend
-// ถ้าเป็น production (nginx) ให้ใช้ /api
-const apiBase =
-  process.env.DEV
-    ? 'http://localhost:3000/api'
-    : '/api'
+// 🌍 baseURL มาจาก .env (dev) หรือ fallback เป็น /api (prod)
+const apiBase = import.meta.env.VITE_API_URL || '/api'
 
 const api = axios.create({
   baseURL: apiBase
